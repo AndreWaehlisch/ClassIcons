@@ -1,6 +1,6 @@
-## Interface: 120100
+## Interface: 16001
 
-## Title: ClassIcons |cff3737FFMidnight release|r
+## Title: ClassIcons
 
 ## Version: @project-version@
 
