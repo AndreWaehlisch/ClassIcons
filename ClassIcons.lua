@@ -198,11 +198,11 @@ function ClassIcons_CmdHandler(msg)
 		if (arg1 == "class") or (arg1 == "type") or (arg1 == "mixed") or (arg1 == "none") then
 			CLASSICONS_CONFIG.MobsUse = arg1
 		else
-			ClassIcons_Print("Please enter one of class, type, or none.")
+			ClassIcons_Print("Please enter one of class, type, mixed, or none.")
 			return
 		end
 
-		ClassIcons_Print("Mob icons set to use " .. CLASSICONS_CONFIG.MobsUse)
+		ClassIcons_Print("Mob icons set to use: " .. CLASSICONS_CONFIG.MobsUse)
 
 		ClassIcons_OnEvent("PLAYER_TARGET_CHANGE")
 
@@ -215,7 +215,7 @@ function ClassIcons_CmdHandler(msg)
 	ClassIcons_Print("player/party/target/focus [on/off] - control individual icon visibility.", false)
 	ClassIcons_Print("angle [player/party/target/focus] [number] - control the angle icons are set to.", false)
 	ClassIcons_Print(
-		"mobsuse [class/type/mixed/none] - control whether monster icons display class, type, mixed, or are hidden.",
+		"mobsuse [class/type/mixed/none] - control whether monster icons display class, type, mixed (type if available, otherwise class), or are hidden.",
 		false
 	)
 end
