@@ -5,9 +5,30 @@
 	<Frame name="UnitFrameClassIconTemplate" frameStrata="MEDIUM" hidden="true" virtual="true">
 		<Size x="32" y="32"/>
 		<Layers>
-			<Layer>
-				<Texture name="$parentTexture">
-					<Size x="32" y="32"/>
+			<Layer level="ARTWORK">
+				<Texture parentKey="Texture" setAllPoints="true"/>
+				<Texture parentKey="TextureAtlas">
+					<Size x="27" y="27"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
+				</Texture>
+				<MaskTexture parentKey="Mask" file="interface/masks/circlemask">
+					<Size x="27" y="27"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
+					<MaskedTextures>
+						<MaskedTexture childKey="TextureAtlas"/>
+					</MaskedTextures>
+				</MaskTexture>
+			</Layer>
+			<Layer level="OVERLAY">
+				<Texture parentKey="Ring" file="interface/AddOns/ClassIcons/Icons/ring">
+					<Size x="27" y="27"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
 				</Texture>
 			</Layer>
 		</Layers>
@@ -36,10 +57,26 @@
 	<Frame name="UnitFrameClassIconSmallTemplate" frameStrata="MEDIUM" hidden="true" virtual="true">
 		<Size x="20" y="20"/>
 		<Layers>
-			<Layer>
-				<Texture name="$parentTexture">
-					<Size x="20" y="20"/>
+			<Layer level="ARTWORK">
+				<Texture parentKey="Texture" setAllPoints="true"/>
+				<Texture parentKey="TextureAtlas">
+					<Size x="15" y="15"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
 				</Texture>
+				<MaskTexture parentKey="Mask" file="interface/masks/circlemask">
+					<Size x="15" y="15"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
+					<MaskedTextures>
+						<MaskedTexture childKey="TextureAtlas"/>
+					</MaskedTextures>
+				</MaskTexture>
+			</Layer>
+			<Layer level="OVERLAY">
+				<Texture parentKey="Ring" file="interface/AddOns/ClassIcons/Icons/ring" setAllPoints="true"/>
 			</Layer>
 		</Layers>
 	</Frame>

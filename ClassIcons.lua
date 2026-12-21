@@ -225,9 +225,11 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 
 	local _G = getfenv()
 	local icon = _G[frame]
-	local texture = _G[frame.."Texture"]
+	local texture = icon.Texture -- texture to display "normal" icons from Icons directory
+	local textureAtlas = icon.TextureAtlas -- texture to display Atlas from WoW's internal API
+	local ring = icon.Ring
 
-	if ( not icon ) or ( not texture ) then
+	if (not icon) or (not texture) or (not textureAtlas) or (not ring) then
 		return
 	end
 
@@ -238,19 +240,26 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 		return
 	end
 
-	local _, texturefile = UnitClass(unit)
+	local texturefile, classIconAtlas
 
 	if ( UnitIsMob ) and ( CLASSICONS_CONFIG.MobsUse == "type" ) then
 		local _, ct_id = UnitCreatureType(unit)
 
-		if (issecretvalue(ct_id) and (canaccessvalue(ct_id) == false)) or (ct_id == nil) or (ct_id > #Icons) then
+		if (canaccessvalue(ct_id) == false) or (ct_id == nil) or (ct_id > #Icons) then
 			texturefile = "UNKNOWN"
 		else
 			texturefile = Icons[ct_id]
 		end
-	elseif ( not UnitIsMob ) and ( not Icons[texturefile] ) then
-		-- class is not (yet) supported by this addon
-		texturefile = "Not specified"
+	else
+		local _, classFilename = UnitClass(unit)
+		if canaccessvalue(classFilename) and classFilename then
+			classIconAtlas = GetClassAtlas(classFilename)
+			if not classIconAtlas then
+				texturefile = "UNKNOWN"
+			end
+		else
+			texturefile = "UNKNOWN"
+		end
 	end
 
 	if ( not texturefile ) or ( texturefile == "Not specified" ) then
@@ -259,7 +268,17 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 
 	icon:Show()
 
-	texture:SetTexture("Interface\\AddOns\\ClassIcons\\Icons\\"..texturefile..".tga")
+	if classIconAtlas then
+		texture:Hide()
+		textureAtlas:Show()
+		ring:Show()
+		textureAtlas:SetAtlas(classIconAtlas)
+	else
+		textureAtlas:Hide()
+		ring:Hide()
+		texture:Show()
+		texture:SetTexture("Interface\\AddOns\\ClassIcons\\Icons\\"..texturefile..".tga")
+	end
 end
 
 function ClassIcons_UpdateIconPositions()
