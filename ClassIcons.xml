@@ -1,7 +1,6 @@
-<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
-..\FrameXML\UI.xsd">
-	<Script file="ClassIcons.lua" />
-
+<?xml version="1.0"?>
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+	<Script file="ClassIcons.lua"/>
 	<Frame name="UnitFrameClassIconTemplate" frameStrata="MEDIUM" hidden="true" virtual="true">
 		<Size x="32" y="32"/>
 		<Layers>
@@ -33,7 +32,6 @@
 			</Layer>
 		</Layers>
 	</Frame>
-
 	<Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="TargetFrame">
 		<Scripts>
 			<OnLoad>
@@ -42,18 +40,15 @@
 			</OnLoad>
 		</Scripts>
 	</Frame>
-
-    <Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="FocusFrame">
+	<Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="FocusFrame">
 		<Scripts>
 			<OnLoad>
 				self:ClearAllPoints();
 				self:SetPoint("TOPRIGHT", "FocusFrame", "TOPRIGHT", -85, -5);
 			</OnLoad>
 		</Scripts>
-    </Frame>
-
-	<Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="PlayerFrame" />
-
+	</Frame>
+	<Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="PlayerFrame"/>
 	<Frame name="UnitFrameClassIconSmallTemplate" frameStrata="MEDIUM" hidden="true" virtual="true">
 		<Size x="20" y="20"/>
 		<Layers>
@@ -80,12 +75,10 @@
 			</Layer>
 		</Layers>
 	</Frame>
-
-	<Frame name="$parentClassIcon1" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame" />
-	<Frame name="$parentClassIcon2" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame" />
-	<Frame name="$parentClassIcon3" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame" />
-	<Frame name="$parentClassIcon4" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame" />
-
+	<Frame name="$parentClassIcon1" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame"/>
+	<Frame name="$parentClassIcon2" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame"/>
+	<Frame name="$parentClassIcon3" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame"/>
+	<Frame name="$parentClassIcon4" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame"/>
 	<Frame name="ClassIcons" hidden="true">
 		<Scripts>
 			<OnLoad function="ClassIcons_OnLoad"/>
