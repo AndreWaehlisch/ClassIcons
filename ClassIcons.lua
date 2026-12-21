@@ -225,7 +225,7 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 
 	local _G = getfenv()
 	local icon = _G[frame]
-	local texture = icon.Texture -- texture to display "normal" icons from Icons directory
+	local texture = icon.Texture -- texture to display CreatureType icons from Icons directory
 	local textureAtlas = icon.TextureAtlas -- texture to display Atlas from WoW's internal API
 	local ring = icon.Ring
 
@@ -235,49 +235,33 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 
 	local UnitIsMob = not UnitIsPlayer(unit)
 
-	if ( CLASSICONS_CONFIG.Active == false ) or ( setting == false ) or ( ( CLASSICONS_CONFIG.MobsUse == "none" ) and UnitIsMob ) then
+	if (CLASSICONS_CONFIG.Active == false) or (setting == false) or ((CLASSICONS_CONFIG.MobsUse == "none") and UnitIsMob) then
 		icon:Hide()
 		return
 	end
 
-	local texturefile, classIconAtlas
+	icon:Show()
 
 	if ( UnitIsMob ) and ( CLASSICONS_CONFIG.MobsUse == "type" ) then
+		local texturefile
 		local _, ct_id = UnitCreatureType(unit)
 
-		if (canaccessvalue(ct_id) == false) or (ct_id == nil) or (ct_id > #Icons) then
+		if (canaccessvalue(ct_id) == false) or (ct_id == nil) or (ct_id > #Icons) or (texturefile == "Not specified") then
 			texturefile = "UNKNOWN"
 		else
 			texturefile = Icons[ct_id]
 		end
-	else
-		local _, classFilename = UnitClass(unit)
-		if canaccessvalue(classFilename) and classFilename then
-			classIconAtlas = GetClassAtlas(classFilename)
-			if not classIconAtlas then
-				texturefile = "UNKNOWN"
-			end
-		else
-			texturefile = "UNKNOWN"
-		end
-	end
 
-	if ( not texturefile ) or ( texturefile == "Not specified" ) then
-		texturefile = "UNKNOWN"
-	end
-
-	icon:Show()
-
-	if classIconAtlas then
-		texture:Hide()
-		textureAtlas:Show()
-		ring:Show()
-		textureAtlas:SetAtlas(classIconAtlas)
-	else
 		textureAtlas:Hide()
 		ring:Hide()
 		texture:Show()
 		texture:SetTexture("Interface\\AddOns\\ClassIcons\\Icons\\"..texturefile..".tga")
+	else
+		local _, classFilename = UnitClass(unit)
+		texture:Hide()
+		textureAtlas:Show()
+		ring:Show()
+		textureAtlas:SetAtlas(GetClassAtlas(classFilename))
 	end
 end
 
