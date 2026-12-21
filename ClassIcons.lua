@@ -221,7 +221,7 @@ function ClassIcons_CmdHandler(msg)
 end
 
 function ClassIcons_UpdateIcon(frame, unit, setting)
-	if (not frame) or not unit then
+	if (not frame) or (not unit) or (not UnitExists(unit)) then
 		return
 	end
 
@@ -236,6 +236,7 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 	end
 
 	local UnitIsMob = not UnitIsPlayer(unit)
+	local _, classFilename = UnitClass(unit)
 
 	if
 		(CLASSICONS_CONFIG.Active == false)
@@ -248,7 +249,7 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 
 	icon:Show()
 
-	if UnitIsMob and (CLASSICONS_CONFIG.MobsUse == "type") then
+	if (UnitIsMob and (CLASSICONS_CONFIG.MobsUse == "type")) then
 		local texturefile
 		local _, ct_id = UnitCreatureType(unit)
 
@@ -268,7 +269,6 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 		texture:Show()
 		texture:SetTexture("Interface\\AddOns\\ClassIcons\\Icons\\" .. texturefile .. ".tga")
 	else
-		local _, classFilename = UnitClass(unit)
 		texture:Hide()
 		textureAtlas:Show()
 		ring:Show()
