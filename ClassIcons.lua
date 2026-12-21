@@ -195,7 +195,7 @@ function ClassIcons_CmdHandler(msg)
 	end
 
 	if cmd == "mobsuse" then
-		if (arg1 == "class") or (arg1 == "type") or (arg1 == "none") then
+		if (arg1 == "class") or (arg1 == "type") or (arg1 == "mixed") or (arg1 == "none") then
 			CLASSICONS_CONFIG.MobsUse = arg1
 		else
 			ClassIcons_Print("Please enter one of class, type, or none.")
@@ -215,13 +215,13 @@ function ClassIcons_CmdHandler(msg)
 	ClassIcons_Print("player/party/target/focus [on/off] - control individual icon visibility.", false)
 	ClassIcons_Print("angle [player/party/target/focus] [number] - control the angle icons are set to.", false)
 	ClassIcons_Print(
-		"mobsuse [class/type/none] - control whether monster icons display class, type, or are hidden.",
+		"mobsuse [class/type/mixed/none] - control whether monster icons display class, type, mixed, or are hidden.",
 		false
 	)
 end
 
 function ClassIcons_UpdateIcon(frame, unit, setting)
-	if (not frame) or (not unit) or (not UnitExists(unit)) then
+	if (not frame) or not unit or (not UnitExists(unit)) then
 		return
 	end
 
@@ -249,9 +249,16 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 
 	icon:Show()
 
-	if (UnitIsMob and (CLASSICONS_CONFIG.MobsUse == "type")) then
+	local _, ct_id = UnitCreatureType(unit)
+
+	if
+		UnitIsMob
+		and (
+			(CLASSICONS_CONFIG.MobsUse == "type")
+			or (UnitIsMob and (CLASSICONS_CONFIG.MobsUse == "mixed") and canaccessvalue(ct_id))
+		)
+	then
 		local texturefile
-		local _, ct_id = UnitCreatureType(unit)
 
 		if
 			(canaccessvalue(ct_id) == false)
