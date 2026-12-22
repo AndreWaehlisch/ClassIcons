@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 120107
 
 ## Title: ClassIcons |cff3737FFMidnight release|r
 
