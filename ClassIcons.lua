@@ -1,40 +1,5 @@
 local AddonName, ClassIcons = ...
 
-local Icons = {
-	-- list of all icons available, the first IDs are according to C_CreatureInfo.GetCreatureTypeIDs
-	[1] = "BEAST",
-	[2] = "DRAGONKIN",
-	[3] = "DEMON",
-	[4] = "ELEMENTAL",
-	[5] = "GIANT",
-	[6] = "UNDEAD",
-	[7] = "HUMANOID",
-	[8] = "CRITTER",
-	[9] = "MECHANICAL",
-	[10] = "UNKNOWN",
-	[11] = "TOTEM",
-	[12] = "CRITTER",
-	[13] = "UNKNOWN",
-	[14] = "SAVAGEPET",
-	[15] = "ABERRATION",
-
-	["DEATHKNIGHT"] = "DEATHKNIGHT",
-	["DEMONHUNTER"] = "DEMONHUNTER",
-	["DRUID"] = "DRUID",
-	["EVOKER"] = "EVOKER",
-	["HUNTER"] = "HUNTER",
-	["MAGE"] = "MAGE",
-	["MONK"] = "MONK",
-	["PALADIN"] = "PALADIN",
-	["PRIEST"] = "PRIEST",
-	["ROGUE"] = "ROGUE",
-	["SHAMAN"] = "SHAMAN",
-	["WARLOCK"] = "WARLOCK",
-	["WARRIOR"] = "WARRIOR",
-
-	["SAVAGEPET"] = "SAVAGEPET",
-}
-
 function ClassIcons_OnLoad(self)
 	-- Set up slash commands
 	SlashCmdList["CLASSICONS"] = ClassIcons_CmdHandler
@@ -195,10 +160,10 @@ function ClassIcons_CmdHandler(msg)
 	end
 
 	if cmd == "mobsuse" then
-		if (arg1 == "class") or (arg1 == "type") or (arg1 == "mixed") or (arg1 == "none") then
+		if (arg1 == "class") or (arg1 == "type") or (arg1 == "none") then
 			CLASSICONS_CONFIG.MobsUse = arg1
 		else
-			ClassIcons_Print("Please enter one of class, type, mixed, or none.")
+			ClassIcons_Print("Please enter one of class, type, or none.")
 			return
 		end
 
@@ -215,7 +180,7 @@ function ClassIcons_CmdHandler(msg)
 	ClassIcons_Print("player/party/target/focus [on/off] - control individual icon visibility.", false)
 	ClassIcons_Print("angle [player/party/target/focus] [number] - control the angle icons are set to.", false)
 	ClassIcons_Print(
-		"mobsuse [class/type/mixed/none] - control whether monster icons display class, type, mixed (type if available, otherwise class), or are hidden.",
+		"mobsuse [class/type/none] - control whether monster icons display class, type, or are hidden.",
 		false
 	)
 end
@@ -227,16 +192,12 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 
 	local _G = getfenv()
 	local icon = _G[frame]
-	local texture = icon.Texture -- texture to display CreatureType icons from Icons directory
-	local textureAtlas = icon.TextureAtlas -- texture to display Atlas from WoW's internal API
-	local ring = icon.Ring
 
-	if (not icon) or not texture or not textureAtlas or not ring then
+	if not icon then
 		return
 	end
 
 	local UnitIsMob = not UnitIsPlayer(unit)
-	local _, classFilename = UnitClass(unit)
 
 	if
 		(CLASSICONS_CONFIG.Active == false)
@@ -249,37 +210,28 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 
 	icon:Show()
 
+	local texture = icon.Texture -- texture to display CreatureType icons from Icons directory
+	local textureAtlas = icon.TextureAtlas -- texture to display Atlas from WoW's internal API
+	local ring = icon.Ring -- used in combination with textureAtlas
+	local _, classFilename = UnitClass(unit)
 	local _, ct_id = UnitCreatureType(unit)
 
-	if
-		UnitIsMob
-		and (
-			(CLASSICONS_CONFIG.MobsUse == "type")
-			or (UnitIsMob and (CLASSICONS_CONFIG.MobsUse == "mixed") and canaccessvalue(ct_id))
-		)
-	then
-		local texturefile
-
-		if
-			(canaccessvalue(ct_id) == false)
-			or (ct_id == nil)
-			or (ct_id > #Icons)
-			or (texturefile == "Not specified")
-		then
-			texturefile = "UNKNOWN"
-		else
-			texturefile = Icons[ct_id]
-		end
-
+	if UnitIsMob and (CLASSICONS_CONFIG.MobsUse == "type") then
 		textureAtlas:Hide()
 		ring:Hide()
 		texture:Show()
-		texture:SetTexture("Interface\\AddOns\\ClassIcons\\Icons\\" .. texturefile .. ".tga")
+
+		local success, ret = pcall(texture.SetSpriteSheetCell, texture, ct_id, 3, 5)
 	else
 		texture:Hide()
 		textureAtlas:Show()
 		ring:Show()
-		textureAtlas:SetAtlas(GetClassAtlas(classFilename))
+
+		local success, ret = pcall(GetClassAtlas, classFilename)
+
+		if success then
+			textureAtlas:SetAtlas(ret)
+		end
 	end
 end
 
