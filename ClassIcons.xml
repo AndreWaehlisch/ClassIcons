@@ -1,18 +1,37 @@
-<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
-..\FrameXML\UI.xsd">
-	<Script file="ClassIcons.lua" />
-
+<?xml version="1.0"?>
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+	<Script file="ClassIcons.lua"/>
 	<Frame name="UnitFrameClassIconTemplate" frameStrata="MEDIUM" hidden="true" virtual="true">
 		<Size x="32" y="32"/>
 		<Layers>
-			<Layer>
-				<Texture name="$parentTexture">
-					<Size x="32" y="32"/>
+			<Layer level="ARTWORK">
+				<Texture parentKey="Texture" setAllPoints="true" file="Interface/AddOns/ClassIcons/Icons/grid"/>
+				<Texture parentKey="TextureAtlas">
+					<Size x="27" y="27"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
+				</Texture>
+				<MaskTexture parentKey="Mask" file="Interface/Masks/CircleMask">
+					<Size x="27" y="27"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
+					<MaskedTextures>
+						<MaskedTexture childKey="TextureAtlas"/>
+					</MaskedTextures>
+				</MaskTexture>
+			</Layer>
+			<Layer level="OVERLAY">
+				<Texture parentKey="Ring" file="Interface/AddOns/ClassIcons/Icons/Ring">
+					<Size x="27" y="27"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
 				</Texture>
 			</Layer>
 		</Layers>
 	</Frame>
-
 	<Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="TargetFrame">
 		<Scripts>
 			<OnLoad>
@@ -21,34 +40,45 @@
 			</OnLoad>
 		</Scripts>
 	</Frame>
-
-    <Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="FocusFrame">
+	<Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="FocusFrame">
 		<Scripts>
 			<OnLoad>
 				self:ClearAllPoints();
 				self:SetPoint("TOPRIGHT", "FocusFrame", "TOPRIGHT", -85, -5);
 			</OnLoad>
 		</Scripts>
-    </Frame>
-
-	<Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="PlayerFrame" />
-
+	</Frame>
+	<Frame name="$parentClassIcon" inherits="UnitFrameClassIconTemplate" parent="PlayerFrame"/>
 	<Frame name="UnitFrameClassIconSmallTemplate" frameStrata="MEDIUM" hidden="true" virtual="true">
 		<Size x="20" y="20"/>
 		<Layers>
-			<Layer>
-				<Texture name="$parentTexture">
-					<Size x="20" y="20"/>
+			<Layer level="ARTWORK">
+				<Texture parentKey="Texture" setAllPoints="true" file="Interface/AddOns/ClassIcons/Icons/grid"/>
+				<Texture parentKey="TextureAtlas">
+					<Size x="15" y="15"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
 				</Texture>
+				<MaskTexture parentKey="Mask" file="Interface/Masks/CircleMask">
+					<Size x="15" y="15"/>
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
+					<MaskedTextures>
+						<MaskedTexture childKey="TextureAtlas"/>
+					</MaskedTextures>
+				</MaskTexture>
+			</Layer>
+			<Layer level="OVERLAY">
+				<Texture parentKey="Ring" file="Interface/AddOns/ClassIcons/Icons/Ring" setAllPoints="true"/>
 			</Layer>
 		</Layers>
 	</Frame>
-
-	<Frame name="$parentClassIcon1" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame" />
-	<Frame name="$parentClassIcon2" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame" />
-	<Frame name="$parentClassIcon3" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame" />
-	<Frame name="$parentClassIcon4" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame" />
-
+	<Frame name="$parentClassIcon1" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame"/>
+	<Frame name="$parentClassIcon2" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame"/>
+	<Frame name="$parentClassIcon3" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame"/>
+	<Frame name="$parentClassIcon4" inherits="UnitFrameClassIconSmallTemplate" parent="PartyFrame"/>
 	<Frame name="ClassIcons" hidden="true">
 		<Scripts>
 			<OnLoad function="ClassIcons_OnLoad"/>

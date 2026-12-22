@@ -1,40 +1,5 @@
 local AddonName, ClassIcons = ...
 
-local Icons = {
-	-- list of all icons available, the first IDs are according to C_CreatureInfo.GetCreatureTypeIDs
-	[1] = "BEAST",
-	[2] = "DRAGONKIN",
-	[3] = "DEMON",
-	[4] = "ELEMENTAL",
-	[5] = "GIANT",
-	[6] = "UNDEAD",
-	[7] = "HUMANOID",
-	[8] = "CRITTER",
-	[9] = "MECHANICAL",
-	[10] = "UNKNOWN",
-	[11] = "TOTEM",
-	[12] = "CRITTER",
-	[13] = "UNKNOWN",
-	[14] = "SAVAGEPET",
-	[15] = "ABERRATION",
-
-	["DEATHKNIGHT"] = "DEATHKNIGHT",
-	["DEMONHUNTER"] = "DEMONHUNTER",
-	["DRUID"] = "DRUID",
-	["EVOKER"] = "EVOKER",
-	["HUNTER"] = "HUNTER",
-	["MAGE"] = "MAGE",
-	["MONK"] = "MONK",
-	["PALADIN"] = "PALADIN",
-	["PRIEST"] = "PRIEST",
-	["ROGUE"] = "ROGUE",
-	["SHAMAN"] = "SHAMAN",
-	["WARLOCK"] = "WARLOCK",
-	["WARRIOR"] = "WARRIOR",
-
-	["SAVAGEPET"] = "SAVAGEPET",
-}
-
 function ClassIcons_OnLoad(self)
 	-- Set up slash commands
 	SlashCmdList["CLASSICONS"] = ClassIcons_CmdHandler
@@ -51,25 +16,25 @@ function ClassIcons_OnLoad(self)
 end
 
 function ClassIcons_Print(msg, header)
-	if ( msg == nil ) then
+	if msg == nil then
 		msg = "nil"
 	end
 
-	if ( header == nil ) then
+	if header == nil then
 		header = true
 	end
 
-	if ( header == true ) then
-		msg = "[ClassIcons] "..msg
+	if header == true then
+		msg = "[ClassIcons] " .. msg
 	end
 
-	if ( DEFAULT_CHAT_FRAME ) then
+	if DEFAULT_CHAT_FRAME then
 		DEFAULT_CHAT_FRAME:AddMessage(msg, 0.5, 0.5, 1.0)
 	end
 end
 
 function Ternary(condition, valtrue, valfalse)
-	if ( condition ) then
+	if condition then
 		return valtrue
 	else
 		return valfalse
@@ -80,7 +45,7 @@ function ClassIcons_CmdHandler(msg)
 	msg = strlower(msg)
 	local _, _, cmd, arg1, arg2 = string.find(msg, "(%w+)[ ]?(%w*)[ ]?([-%w]*)")
 
-	if ( cmd == "on" ) then
+	if cmd == "on" then
 		CLASSICONS_CONFIG.Active = true
 		ClassIcons_Print("Activated.")
 
@@ -92,7 +57,7 @@ function ClassIcons_CmdHandler(msg)
 		return
 	end
 
-	if ( cmd == "off" ) then
+	if cmd == "off" then
 		CLASSICONS_CONFIG.Active = false
 		ClassIcons_Print("Deactivated.")
 
@@ -104,85 +69,85 @@ function ClassIcons_CmdHandler(msg)
 		return
 	end
 
-	if ( cmd == "player" ) then
-		if ( arg1 == "on" ) then
+	if cmd == "player" then
+		if arg1 == "on" then
 			CLASSICONS_CONFIG.Player = true
-		elseif ( arg1 == "off" ) then
+		elseif arg1 == "off" then
 			CLASSICONS_CONFIG.Player = false
 		else
 			CLASSICONS_CONFIG.Player = not CLASSICONS_CONFIG.Player
 		end
 
-		ClassIcons_Print("Player icon "..Ternary(CLASSICONS_CONFIG.Player, "on.", "off."))
+		ClassIcons_Print("Player icon " .. Ternary(CLASSICONS_CONFIG.Player, "on.", "off."))
 
 		ClassIcons_UpdatePlayerFrame()
 
 		return
 	end
 
-	if ( cmd == "target" ) then
-		if ( arg1 == "on" ) then
+	if cmd == "target" then
+		if arg1 == "on" then
 			CLASSICONS_CONFIG.Target = true
-		elseif ( arg1 == "off" ) then
+		elseif arg1 == "off" then
 			CLASSICONS_CONFIG.Target = false
 		else
 			CLASSICONS_CONFIG.Target = not CLASSICONS_CONFIG.Target
 		end
 
-		ClassIcons_Print("Target icon "..Ternary(CLASSICONS_CONFIG.Target, "on.", "off."))
+		ClassIcons_Print("Target icon " .. Ternary(CLASSICONS_CONFIG.Target, "on.", "off."))
 
 		ClassIcons_UpdateTargetFrame()
 
 		return
 	end
 
-	if ( cmd == "focus" ) then
-		if ( arg1 == "on" ) then
+	if cmd == "focus" then
+		if arg1 == "on" then
 			CLASSICONS_CONFIG.Focus = true
-		elseif ( arg1 == "off" ) then
+		elseif arg1 == "off" then
 			CLASSICONS_CONFIG.Focus = false
 		else
 			CLASSICONS_CONFIG.Focus = not CLASSICONS_CONFIG.Focus
 		end
 
-		ClassIcons_Print("Focus icon "..Ternary(CLASSICONS_CONFIG.Focus, "on.", "off."))
+		ClassIcons_Print("Focus icon " .. Ternary(CLASSICONS_CONFIG.Focus, "on.", "off."))
 
 		ClassIcons_UpdateFocusFrame()
 
 		return
 	end
 
-	if ( cmd == "party" ) then
-		if ( arg1 == "on" ) then
+	if cmd == "party" then
+		if arg1 == "on" then
 			CLASSICONS_CONFIG.Party = true
-		elseif ( arg1 == "off" ) then
+		elseif arg1 == "off" then
 			CLASSICONS_CONFIG.Party = false
 		else
 			CLASSICONS_CONFIG.Party = not CLASSICONS_CONFIG.Party
 		end
 
-		ClassIcons_Print("Party icons "..Ternary(CLASSICONS_CONFIG.Party, "on.", "off."))
+		ClassIcons_Print("Party icons " .. Ternary(CLASSICONS_CONFIG.Party, "on.", "off."))
 
 		ClassIcons_UpdatePartyFrames()
 
 		return
 	end
 
-	if ( cmd == "angle" ) then
+	if cmd == "angle" then
 		arg2 = tonumber(arg2)
 
-		if ( arg2 == nil ) or ( arg2 < 0 ) or ( arg2 > 359 ) then
+		if (arg2 == nil) or (arg2 < 0) or (arg2 > 359) then
 			ClassIcons_Print("Please enter a number between 0 and 359.")
 			return
 		end
 
-		if ( arg1 == "player" ) then
+		if arg1 == "player" then
 			CLASSICONS_CONFIG.PlayerAngle = arg2
-		elseif ( arg1 == "target" ) then
+		elseif arg1 == "target" then
 			CLASSICONS_CONFIG.TargetAngle = arg2
-		elseif ( arg1 == "party" ) then
+		elseif arg1 == "party" then
 			CLASSICONS_CONFIG.PartyAngle = arg2
-		elseif ( arg1 == "focus" ) then
+		elseif arg1 == "focus" then
 			CLASSICONS_CONFIG.FocusAngle = arg2
 		else
 			ClassIcons_Print("Please enter one of player / party / target.")
@@ -194,16 +159,15 @@ function ClassIcons_CmdHandler(msg)
 		return
 	end
 
-	if ( cmd == "mobsuse" ) then
-
-		if ( arg1 == "class" ) or ( arg1 == "type" ) or ( arg1 == "none" ) then
+	if cmd == "mobsuse" then
+		if (arg1 == "class") or (arg1 == "type") or (arg1 == "none") then
 			CLASSICONS_CONFIG.MobsUse = arg1
 		else
 			ClassIcons_Print("Please enter one of class, type, or none.")
 			return
 		end
 
-		ClassIcons_Print("Mob icons set to use "..CLASSICONS_CONFIG.MobsUse)
+		ClassIcons_Print("Mob icons set to use: " .. CLASSICONS_CONFIG.MobsUse)
 
 		ClassIcons_OnEvent("PLAYER_TARGET_CHANGE")
 
@@ -215,76 +179,85 @@ function ClassIcons_CmdHandler(msg)
 	ClassIcons_Print("on/off - control all icon visibility.", false)
 	ClassIcons_Print("player/party/target/focus [on/off] - control individual icon visibility.", false)
 	ClassIcons_Print("angle [player/party/target/focus] [number] - control the angle icons are set to.", false)
-	ClassIcons_Print("mobsuse [class/type/none] - control whether monster icons display class, type, or are hidden.", false)
+	ClassIcons_Print(
+		"mobsuse [class/type/none] - control whether monster icons display class, type, or are hidden.",
+		false
+	)
 end
 
 function ClassIcons_UpdateIcon(frame, unit, setting)
-	if ( not frame ) or ( not unit ) then
+	if (not frame) or not unit or (not UnitExists(unit)) then
 		return
 	end
 
 	local _G = getfenv()
 	local icon = _G[frame]
-	local texture = _G[frame.."Texture"]
 
-	if ( not icon ) or ( not texture ) then
+	if not icon then
 		return
 	end
 
 	local UnitIsMob = not UnitIsPlayer(unit)
 
-	if ( CLASSICONS_CONFIG.Active == false ) or ( setting == false ) or ( ( CLASSICONS_CONFIG.MobsUse == "none" ) and UnitIsMob ) then
+	if
+		(CLASSICONS_CONFIG.Active == false)
+		or (setting == false)
+		or ((CLASSICONS_CONFIG.MobsUse == "none") and UnitIsMob)
+	then
 		icon:Hide()
 		return
 	end
 
-	local _, texturefile = UnitClass(unit)
-
-	if ( UnitIsMob ) and ( CLASSICONS_CONFIG.MobsUse == "type" ) then
-		local _, ct_id = UnitCreatureType(unit)
-
-		if (issecretvalue(ct_id) and (canaccessvalue(ct_id) == false)) or (ct_id == nil) or (ct_id > #Icons) then
-			texturefile = "UNKNOWN"
-		else
-			texturefile = Icons[ct_id]
-		end
-	elseif ( not UnitIsMob ) and ( not Icons[texturefile] ) then
-		-- class is not (yet) supported by this addon
-		texturefile = "Not specified"
-	end
-
-	if ( not texturefile ) or ( texturefile == "Not specified" ) then
-		texturefile = "UNKNOWN"
-	end
-
 	icon:Show()
 
-	texture:SetTexture("Interface\\AddOns\\ClassIcons\\Icons\\"..texturefile..".tga")
+	local texture = icon.Texture -- texture to display CreatureType icons from Icons directory
+	local textureAtlas = icon.TextureAtlas -- texture to display Atlas from WoW's internal API
+	local ring = icon.Ring -- used in combination with textureAtlas
+	local _, classFilename = UnitClass(unit)
+	local _, ct_id = UnitCreatureType(unit)
+
+	if UnitIsMob and (CLASSICONS_CONFIG.MobsUse == "type") then
+		textureAtlas:Hide()
+		ring:Hide()
+		texture:Show()
+
+		local success, ret = pcall(texture.SetSpriteSheetCell, texture, ct_id, 3, 5)
+	else
+		texture:Hide()
+		textureAtlas:Show()
+		ring:Show()
+
+		local success, ret = pcall(GetClassAtlas, classFilename)
+
+		if success then
+			textureAtlas:SetAtlas(ret)
+		end
+	end
 end
 
 function ClassIcons_UpdateIconPositions()
-	local x,y,r
+	local x, y, r
 
 	--PLAYER
-	r = floor(PlayerFrame.portrait:GetWidth()/2)
-	x = ceil(r*cos(CLASSICONS_CONFIG.PlayerAngle))
-	y = ceil(r*sin(CLASSICONS_CONFIG.PlayerAngle))
+	r = floor(PlayerFrame.portrait:GetWidth() / 2)
+	x = ceil(r * cos(CLASSICONS_CONFIG.PlayerAngle))
+	y = ceil(r * sin(CLASSICONS_CONFIG.PlayerAngle))
 
 	PlayerFrameClassIcon:ClearAllPoints()
 	PlayerFrameClassIcon:SetPoint("CENTER", PlayerFrame.portrait, "CENTER", x, y)
 
 	--TARGET
-	r = floor(TargetFrame.portrait:GetWidth()/2)
-	x = ceil(r*cos(CLASSICONS_CONFIG.TargetAngle))
-	y = ceil(r*sin(CLASSICONS_CONFIG.TargetAngle))
+	r = floor(TargetFrame.portrait:GetWidth() / 2)
+	x = ceil(r * cos(CLASSICONS_CONFIG.TargetAngle))
+	y = ceil(r * sin(CLASSICONS_CONFIG.TargetAngle))
 
 	TargetFrameClassIcon:ClearAllPoints()
 	TargetFrameClassIcon:SetPoint("CENTER", TargetFrame.portrait, "CENTER", x, y)
 
 	--FOCUS
-	r = floor(FocusFrame.portrait:GetWidth()/2)
-	x = ceil(r*cos(CLASSICONS_CONFIG.FocusAngle))
-	y = ceil(r*sin(CLASSICONS_CONFIG.FocusAngle))
+	r = floor(FocusFrame.portrait:GetWidth() / 2)
+	x = ceil(r * cos(CLASSICONS_CONFIG.FocusAngle))
+	y = ceil(r * sin(CLASSICONS_CONFIG.FocusAngle))
 
 	FocusFrameClassIcon:ClearAllPoints()
 	FocusFrameClassIcon:SetPoint("CENTER", FocusFrame.portrait, "CENTER", x, y)
@@ -292,21 +265,21 @@ function ClassIcons_UpdateIconPositions()
 	--PARTY
 	local pool = PartyFrame.PartyMemberFramePool
 	local somePartyMemberFrame = pool:GetNextActive()
-	r = floor(somePartyMemberFrame.portrait:GetWidth()/2)
-	x = ceil(r*cos(CLASSICONS_CONFIG.PartyAngle))
-	y = ceil(r*sin(CLASSICONS_CONFIG.PartyAngle))
+	r = floor(somePartyMemberFrame.portrait:GetWidth() / 2)
+	x = ceil(r * cos(CLASSICONS_CONFIG.PartyAngle))
+	y = ceil(r * sin(CLASSICONS_CONFIG.PartyAngle))
 
 	for memberFrame in pool:EnumerateActive() do
 		local i = memberFrame.layoutIndex
-		_G["PartyFrameClassIcon"..i]:SetParent(memberFrame.PartyMemberOverlay)
-		_G["PartyFrameClassIcon"..i]:ClearAllPoints()
-		_G["PartyFrameClassIcon"..i]:SetPoint("CENTER", memberFrame.portrait, "CENTER", x, y)
+		_G["PartyFrameClassIcon" .. i]:SetParent(memberFrame.PartyMemberOverlay)
+		_G["PartyFrameClassIcon" .. i]:ClearAllPoints()
+		_G["PartyFrameClassIcon" .. i]:SetPoint("CENTER", memberFrame.portrait, "CENTER", x, y)
 	end
 end
 
 --if savedVar is nil or wrong type set it to a standard value
 local function CheckVar(key, standard)
-	if ( type(CLASSICONS_CONFIG[key]) ~= type(standard) ) then
+	if type(CLASSICONS_CONFIG[key]) ~= type(standard) then
 		CLASSICONS_CONFIG[key] = standard
 	end
 end
@@ -325,8 +298,8 @@ local DBSetup = {
 }
 
 function ClassIcons_OnEvent(self, event, arg1)
-	if ( (event == "ADDON_LOADED") and (arg1 == AddonName) ) then
-		if ( not CLASSICONS_CONFIG ) then
+	if (event == "ADDON_LOADED") and (arg1 == AddonName) then
+		if not CLASSICONS_CONFIG then
 			CLASSICONS_CONFIG = {}
 		end
 
@@ -335,14 +308,14 @@ function ClassIcons_OnEvent(self, event, arg1)
 		end
 
 		ClassIcons_UpdateIconPositions()
-	elseif ( event == "PLAYER_ENTERING_WORLD" ) then
+	elseif event == "PLAYER_ENTERING_WORLD" then
 		ClassIcons_UpdatePlayerFrame()
 		ClassIcons_UpdatePartyFrames()
-	elseif ( event == "PLAYER_TARGET_CHANGED" ) then
+	elseif event == "PLAYER_TARGET_CHANGED" then
 		ClassIcons_UpdateTargetFrame()
-	elseif ( event == "PLAYER_FOCUS_CHANGED" ) then
+	elseif event == "PLAYER_FOCUS_CHANGED" then
 		ClassIcons_UpdateFocusFrame()
-	elseif ( event == "GROUP_ROSTER_UPDATE" or event == "PARTY_MEMBER_ENABLE" ) then
+	elseif event == "GROUP_ROSTER_UPDATE" or event == "PARTY_MEMBER_ENABLE" then
 		ClassIcons_UpdatePartyFrames()
 	end
 end
@@ -361,6 +334,6 @@ end
 
 function ClassIcons_UpdatePartyFrames()
 	for i = 1, 4 do
-		ClassIcons_UpdateIcon("PartyFrameClassIcon"..i, "party"..i, CLASSICONS_CONFIG.Party)
+		ClassIcons_UpdateIcon("PartyFrameClassIcon" .. i, "party" .. i, CLASSICONS_CONFIG.Party)
 	end
 end
