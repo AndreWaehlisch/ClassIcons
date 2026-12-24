@@ -6,29 +6,6 @@
 		<Layers>
 			<Layer level="ARTWORK">
 				<Texture parentKey="Texture" setAllPoints="true" file="Interface/AddOns/ClassIcons/Icons/grid"/>
-				<Texture parentKey="TextureAtlas">
-					<Size x="27" y="27"/>
-					<Anchors>
-						<Anchor point="CENTER"/>
-					</Anchors>
-				</Texture>
-				<MaskTexture parentKey="Mask" file="Interface/Masks/CircleMask">
-					<Size x="27" y="27"/>
-					<Anchors>
-						<Anchor point="CENTER"/>
-					</Anchors>
-					<MaskedTextures>
-						<MaskedTexture childKey="TextureAtlas"/>
-					</MaskedTextures>
-				</MaskTexture>
-			</Layer>
-			<Layer level="OVERLAY">
-				<Texture parentKey="Ring" file="Interface/AddOns/ClassIcons/Icons/Ring">
-					<Size x="27" y="27"/>
-					<Anchors>
-						<Anchor point="CENTER"/>
-					</Anchors>
-				</Texture>
 			</Layer>
 		</Layers>
 	</Frame>
@@ -54,24 +31,6 @@
 		<Layers>
 			<Layer level="ARTWORK">
 				<Texture parentKey="Texture" setAllPoints="true" file="Interface/AddOns/ClassIcons/Icons/grid"/>
-				<Texture parentKey="TextureAtlas">
-					<Size x="15" y="15"/>
-					<Anchors>
-						<Anchor point="CENTER"/>
-					</Anchors>
-				</Texture>
-				<MaskTexture parentKey="Mask" file="Interface/Masks/CircleMask">
-					<Size x="15" y="15"/>
-					<Anchors>
-						<Anchor point="CENTER"/>
-					</Anchors>
-					<MaskedTextures>
-						<MaskedTexture childKey="TextureAtlas"/>
-					</MaskedTextures>
-				</MaskTexture>
-			</Layer>
-			<Layer level="OVERLAY">
-				<Texture parentKey="Ring" file="Interface/AddOns/ClassIcons/Icons/Ring" setAllPoints="true"/>
 			</Layer>
 		</Layers>
 	</Frame>
