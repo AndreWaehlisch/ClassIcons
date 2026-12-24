@@ -1,5 +1,12 @@
 local AddonName, ClassIcons = ...
 
+-- local optimizers
+local UnitCreatureType = UnitCreatureType
+local UnitClass = UnitClass
+local UnitExists = UnitExists
+local UnitIsPlayer = UnitIsPlayer
+local getfenv = getfenv
+
 function ClassIcons_OnLoad(self)
 	-- Set up slash commands
 	SlashCmdList["CLASSICONS"] = ClassIcons_CmdHandler
@@ -192,8 +199,9 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 
 	local _G = getfenv()
 	local icon = _G[frame]
+	local texture = icon.Texture
 
-	if not icon then
+	if not icon or not texture then
 		return
 	end
 
@@ -209,29 +217,18 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 	end
 
 	icon:Show()
-
-	local texture = icon.Texture -- texture to display CreatureType icons from Icons directory
-	local textureAtlas = icon.TextureAtlas -- texture to display Atlas from WoW's internal API
-	local ring = icon.Ring -- used in combination with textureAtlas
-	local _, classFilename = UnitClass(unit)
-	local _, ct_id = UnitCreatureType(unit)
+	texture:Show()
 
 	if UnitIsMob and (CLASSICONS_CONFIG.MobsUse == "type") then
-		textureAtlas:Hide()
-		ring:Hide()
-		texture:Show()
+		texture:SetTexture("Interface/AddOns/ClassIcons/Icons/grid") -- grid for UnitCreatureType
 
+		local _, ct_id = UnitCreatureType(unit)
 		local success, ret = pcall(texture.SetSpriteSheetCell, texture, ct_id, 3, 5)
 	else
-		texture:Hide()
-		textureAtlas:Show()
-		ring:Show()
+		texture:SetTexture("Interface/AddOns/ClassIcons/Icons/grid2") -- grid for UnitClass
 
-		local success, ret = pcall(GetClassAtlas, classFilename)
-
-		if success then
-			textureAtlas:SetAtlas(ret)
-		end
+		local _, _, classID = UnitClass(unit)
+		local success, ret = pcall(texture.SetSpriteSheetCell, texture, classID, 2, 7)
 	end
 end
 
