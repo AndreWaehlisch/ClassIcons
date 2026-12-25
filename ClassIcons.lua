@@ -7,22 +7,7 @@ local UnitExists = UnitExists
 local UnitIsPlayer = UnitIsPlayer
 local getfenv = getfenv
 
-function ClassIcons_OnLoad(self)
-	-- Set up slash commands
-	SlashCmdList["CLASSICONS"] = ClassIcons_CmdHandler
-	SLASH_CLASSICONS1 = "/classicons"
-	SLASH_CLASSICONS2 = "/ci"
-
-	-- Register for events
-	self:RegisterEvent("ADDON_LOADED")
-	self:RegisterEvent("PLAYER_ENTERING_WORLD")
-	self:RegisterEvent("PLAYER_TARGET_CHANGED")
-	self:RegisterEvent("GROUP_ROSTER_UPDATE")
-	self:RegisterEvent("PLAYER_FOCUS_CHANGED")
-	self:RegisterEvent("PARTY_MEMBER_ENABLE")
-end
-
-function ClassIcons_Print(msg, header)
+local function ClassIcons_Print(msg, header)
 	if msg == nil then
 		msg = "nil"
 	end
@@ -40,7 +25,7 @@ function ClassIcons_Print(msg, header)
 	end
 end
 
-function Ternary(condition, valtrue, valfalse)
+local function Ternary(condition, valtrue, valfalse)
 	if condition then
 		return valtrue
 	else
@@ -48,7 +33,7 @@ function Ternary(condition, valtrue, valfalse)
 	end
 end
 
-function ClassIcons_CmdHandler(msg)
+local function ClassIcons_CmdHandler(msg)
 	msg = strlower(msg)
 	local _, _, cmd, arg1, arg2 = string.find(msg, "(%w+)[ ]?(%w*)[ ]?([-%w]*)")
 
@@ -192,8 +177,8 @@ function ClassIcons_CmdHandler(msg)
 	)
 end
 
-function ClassIcons_UpdateIcon(frame, unit, setting)
-	if (not frame) or not unit or (not UnitExists(unit)) then
+local function ClassIcons_UpdateIcon(frame, unit, setting)
+	if (not frame) or (not UnitExists(unit)) then
 		return
 	end
 
@@ -216,23 +201,30 @@ function ClassIcons_UpdateIcon(frame, unit, setting)
 		return
 	end
 
-	icon:Show()
-	texture:Show()
+	local success, ret
 
 	if UnitIsMob and (CLASSICONS_CONFIG.MobsUse == "type") then
 		texture:SetTexture("Interface/AddOns/ClassIcons/Icons/grid") -- grid for UnitCreatureType
 
 		local _, ct_id = UnitCreatureType(unit)
-		local success, ret = pcall(texture.SetSpriteSheetCell, texture, ct_id, 3, 5)
+		success, ret = pcall(texture.SetSpriteSheetCell, texture, ct_id, 3, 5)
 	else
 		texture:SetTexture("Interface/AddOns/ClassIcons/Icons/grid2") -- grid for UnitClass
 
 		local _, _, classID = UnitClass(unit)
-		local success, ret = pcall(texture.SetSpriteSheetCell, texture, classID, 2, 7)
+		success, ret = pcall(texture.SetSpriteSheetCell, texture, classID, 2, 7)
+	end
+
+	if success then
+		icon:Show()
+		texture:Show()
+	else
+		icon:Hide()
+		texture:Hide()
 	end
 end
 
-function ClassIcons_UpdateIconPositions()
+local function ClassIcons_UpdateIconPositions()
 	local x, y, r
 
 	--PLAYER
@@ -294,6 +286,39 @@ local DBSetup = {
 	["FocusAngle"] = 135,
 }
 
+local function ClassIcons_UpdatePlayerFrame()
+	ClassIcons_UpdateIcon("PlayerFrameClassIcon", "player", CLASSICONS_CONFIG.Player)
+end
+
+local function ClassIcons_UpdateTargetFrame()
+	ClassIcons_UpdateIcon("TargetFrameClassIcon", "target", CLASSICONS_CONFIG.Target)
+end
+
+local function ClassIcons_UpdateFocusFrame()
+	ClassIcons_UpdateIcon("FocusFrameClassIcon", "focus", CLASSICONS_CONFIG.Focus)
+end
+
+local function ClassIcons_UpdatePartyFrames()
+	for i = 1, 4 do
+		ClassIcons_UpdateIcon("PartyFrameClassIcon" .. i, "party" .. i, CLASSICONS_CONFIG.Party)
+	end
+end
+
+function ClassIcons_OnLoad(self)
+	-- Set up slash commands
+	SlashCmdList["CLASSICONS"] = ClassIcons_CmdHandler
+	SLASH_CLASSICONS1 = "/classicons"
+	SLASH_CLASSICONS2 = "/ci"
+
+	-- Register for events
+	self:RegisterEvent("ADDON_LOADED")
+	self:RegisterEvent("PLAYER_ENTERING_WORLD")
+	self:RegisterEvent("PLAYER_TARGET_CHANGED")
+	self:RegisterEvent("GROUP_ROSTER_UPDATE")
+	self:RegisterEvent("PLAYER_FOCUS_CHANGED")
+	self:RegisterEvent("PARTY_MEMBER_ENABLE")
+end
+
 function ClassIcons_OnEvent(self, event, arg1)
 	if (event == "ADDON_LOADED") and (arg1 == AddonName) then
 		if not CLASSICONS_CONFIG then
@@ -317,20 +342,3 @@ function ClassIcons_OnEvent(self, event, arg1)
 	end
 end
 
-function ClassIcons_UpdatePlayerFrame()
-	ClassIcons_UpdateIcon("PlayerFrameClassIcon", "player", CLASSICONS_CONFIG.Player)
-end
-
-function ClassIcons_UpdateTargetFrame()
-	ClassIcons_UpdateIcon("TargetFrameClassIcon", "target", CLASSICONS_CONFIG.Target)
-end
-
-function ClassIcons_UpdateFocusFrame()
-	ClassIcons_UpdateIcon("FocusFrameClassIcon", "focus", CLASSICONS_CONFIG.Focus)
-end
-
-function ClassIcons_UpdatePartyFrames()
-	for i = 1, 4 do
-		ClassIcons_UpdateIcon("PartyFrameClassIcon" .. i, "party" .. i, CLASSICONS_CONFIG.Party)
-	end
-end
